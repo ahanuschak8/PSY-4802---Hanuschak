@@ -1,0 +1,70 @@
+---
+title: "Statistics in R Assignment"
+author: "Arsen D Hanuschak"
+date: "2026-11-05"
+output: html_document
+---
+
+1. Open the diamonds dataset from ggplot2. 
+```{r}
+library(tidyverse)
+
+data(diamonds)
+```
+
+2. Run a correlation between the x and y variables. What do you notice? 
+```{r}
+cor.test(diamonds$x, diamonds$y)
+"very strong positive linear relationship betweeen the variables. as x up, y up. length and width of the diamonds in mm, which means sizes stay proportional as they get larger"
+```
+
+3. What is the correlation between price and carat?
+```{r}
+cor.test(diamonds$price, diamonds$carat)
+#0.9215913
+```
+
+4. Create a linear model predicting price from table. What is the coefficient for table? 
+```{r}
+pricetable <- lm(price ~ table, data = diamonds)
+summary(pricetable)
+# coefficient for table is 226.98
+```
+
+5. Run a regression and an Anova predicting price from color. What do you notice about the two types of output? 
+```{r}
+pricecolor <- lm(price ~ color, data = diamonds)
+summary(pricecolor)
+
+anovapricecolor <- aov(price ~ color, data = diamonds)
+summary(anovapricecolor)
+
+# lm gives coefficients for each color and provides t values and p values. lots of other info
+# gives overall f value and p value. differences in means across colors.
+```
+
+6. Run a t test to determine if "D" color diamonds are more expensive than "E" color diamonds. 
+```{r}
+t.test(price ~ color, data = subset(diamonds, color == "D" | color == "E"), alternative = "greater")
+```
+
+7. Open the warpbreaks dataset. What test would you use to determine the correlation between wool type and breaks?
+```{r}
+data(warpbreaks)
+# biserial correlation
+```
+
+8. What is the correlation between wool type and breaks? 
+```{r}
+library(ltm)
+biserial.cor(warpbreaks$breaks, warpbreaks$wool)
+
+# 0.2209
+```
+
+9. A student has a 35 question, multiple choice test. Each question has 4 choices. If they answered 17 questions correctly, did their responses differ from chance?  
+```{r}
+binom.test(17, 35, 0.25)
+# yes it differed from chance
+```
+
